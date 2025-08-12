@@ -1,19 +1,12 @@
 name: Cross-compile IMEX on CPUs
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-
+on: push
 permissions: read-all
 
 jobs:
   build_linux:
     name: Builds IMEX on Linux
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     defaults:
       run:
         shell: bash -l -eo pipefail {0}
@@ -58,7 +51,8 @@ jobs:
         with:
           path: |
             ${{ github.workspace }}/mlir
-          key: ${{ runner.os }}-build-llvm-${{ env.LLVM_CACHE_NUMBER }}-${{ env.LLVM_SHA }}
+          key: ${{ runner.os }}-build-llvm-${{ env.LLVM_CACHE_NUMBER }}-${{ 
+            env.LLVM_SHA }}
 
       - name: Build LLVM-MLIR
         if: steps.cache-llvm-mlir.outputs.cache-hit != 'true'
